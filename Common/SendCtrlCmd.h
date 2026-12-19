@@ -835,8 +835,7 @@ public:
 
 	int ReadRelay(char* buf, int len);
 	void CloseRelay();
-	DWORD SendJsonStream(const wstring& ip, unsigned int port, unsigned int timeOut, const string& cmd, char* res, int char_size);
-	DWORD SendCharStream(const wstring& ip, unsigned int port, unsigned int timeOut, const string& cmd);
+	DWORD SendJsonStream(const wstring& ip, unsigned int port, unsigned int timeOut, const string& cmd, char* res = nullptr, int char_size = 0);
 
 private:
 	bool tcpFlag;

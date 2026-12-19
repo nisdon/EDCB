@@ -452,16 +452,11 @@ DWORD ReceiveChar(const char* cmd, int cmd_size, char* res, int res_size, int so
 	if( send(sock, cmd, cmd_size, 0) != cmd_size )
 		return CMD_ERR;
 
+	if(res == nullptr)
+		return CMD_SUCCESS;
+		
 	//受信
 	if( RecvJson(sock, res, res_size, 0 ) < 1)
-		return CMD_ERR;
-
-	return CMD_SUCCESS;
-}
-DWORD SendChar(const char* cmd, int cmd_size, int sock)
-{
-	//送信
-	if( send(sock, cmd, cmd_size, 0) != cmd_size )
 		return CMD_ERR;
 
 	return CMD_SUCCESS;
@@ -592,23 +587,8 @@ DWORD CSendCtrlCmd::SendJsonStream(const wstring& ip,
 	if(ret == CMD_SUCCESS)
 	{
 		ret = ReceiveChar(cmd.c_str(), cmd.size(), res, res_size, tmpSock);
-		CloseSocket(tmpSock);
-	}
-	return ret;
-}
-DWORD CSendCtrlCmd::SendCharStream(const wstring& ip,
-								   unsigned int port,
-								   unsigned int timeOut,
-								   const string& cmd)
-{
-	DWORD ret = CMD_ERR;
-	int tmpSock;
-
-	ret = ConnectTCP(ip, port, timeOut, &tmpSock);
-	if(ret == CMD_SUCCESS)
-	{
-		ret = SendChar(cmd.c_str(), cmd.size(), tmpSock);
-//		CloseSocket(tmpSock);
+		if(res != nullptr)
+			CloseSocket(tmpSock);
 	}
 	return ret;
 }
